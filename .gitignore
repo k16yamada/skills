@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Skill runtime / scratch
+.yomiyasu/
+*.tmp
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
