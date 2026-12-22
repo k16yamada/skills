@@ -1,11 +1,11 @@
 # k16yamada/skills
 
-開発・設計・調査・UI/UX・動画制作・日本語推敲の厳選 **32 スキル** と、セットでコピーして使える共通 **`AGENTS.md`** をまとめた Public リポジトリです。
+開発・設計・調査・UI/UX・動画制作・日本語推敲の厳選 **32 スキル** と、Google コネクタプラグイン付属スキルを上書き無効化する **6 スタブ**（計 **38 スキル**）、さらにセットでコピーして使える共通 **`AGENTS.md`** をまとめた Public リポジトリです。
 
 ## 構成
 
-- `skills/<skill-name>/` — 厳選 32 スキル本体（各ディレクトリ直下に `SKILL.md` を配置）
-- `AGENTS.md` — 32 スキルとセットで導入先リポジトリへコピーして使える共通エージェント規約テンプレート
+- `skills/<skill-name>/` — 厳選 32 スキル本体 + Google コネクタ BAN 上書きスタブ 6 種（計 38 スキル、各ディレクトリ直下に `SKILL.md` を配置）
+- `AGENTS.md` — スキル一式とセットで導入先リポジトリへコピーして使える共通エージェント規約テンプレート
 - `skills-lock.json` — 外部配布元 28 スキル分の出典記録（`source` / `commit` / `computedHash`）
 
 ## 厳選 32 スキル一覧
@@ -48,6 +48,19 @@
 > **手元フォークに関する注記**  
 > `engineering-principles`・`filming-software`・`imozuru`・`web-motion` の 4 スキルは、配布元からの独自統合・改変版のため `skills-lock.json` には掲載していません。導入先リポジトリの `AGENTS.md` / `DESIGN.md` が常に優先します。  
 > `imozuru` は 2026-12-22 に `MaryCache/imozuru` v3.1.0（commit `e9088064ea1ad4bd714d65791c9619a1a856e14b`、学術7DB横断検索 `scholar.py`・書誌/PRISMA-S出力 `biblio.py`・本人契約ベース取得 `access.py`・3ギア構成等）をベースに再統合し、手元拡張（`chain.py` の `contexts`・`related`、`scripts/test_chain.py`）を保持しています。
+
+## Google コネクタ BAN 上書きスタブ 6 種
+
+`~/.gemini/config/plugins/<name>/skills/` 配下のプラグイン付属スキルを上書きし、参照・読取を禁止するための軽量スタブです（特定のフックやプロジェクト固有ツールへの依存は含めず、汎用規約として記述しています）。
+
+| スキル名 | 概要 |
+| --- | --- |
+| `gcalendar` | プラグイン付属スキル BAN（仕様は `gcalendar --help` のみ参照） |
+| `gdocs` | プラグイン付属スキル BAN（仕様は `gdocs --help` のみ参照） |
+| `gdrive` | プラグイン付属スキル BAN（仕様は `gdrive --help` のみ参照） |
+| `gmail` | プラグイン付属スキル BAN（仕様は `gmail --help` のみ参照） |
+| `gsheets` | プラグイン付属スキル BAN（仕様は `gsheets --help` のみ参照） |
+| `gslides` | プラグイン付属スキル BAN + `gslides mutate` 全ロール禁止（閲覧・確認のみ `gslides readonly --help` 参照、制作は各プロジェクトの正本パイプラインへ誘導） |
 
 ## 導入方法
 
